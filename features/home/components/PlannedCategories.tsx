@@ -158,7 +158,7 @@ export function PlannedCategories({
 
   if (visibleItems.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-surface-muted p-5 text-center">
+      <div className="flex flex-col items-center gap-3 rounded-3xl border border-dashed border-border bg-surface-muted p-6 text-center">
         <span className="flex size-10 items-center justify-center rounded-xl bg-accent-aprender/10 text-accent-aprender">
           <CalendarCheck2 className="size-5" />
         </span>
@@ -181,26 +181,31 @@ export function PlannedCategories({
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-surface shadow-sm">
-      <div className="flex items-center gap-2 border-b border-border p-3">
+    <div className="rounded-3xl border border-border bg-surface shadow-sm">
+      <div className="flex items-center gap-2 border-b border-border p-4">
         <button
           type="button"
           onClick={() => setPlanCollapsed((value) => !value)}
           aria-expanded={!planCollapsed}
           className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 text-left transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
         >
-          <div className="flex min-w-0 items-center gap-2">
-            <h2 className="font-display truncate text-base font-semibold text-foreground">
-              Esta es tu Planificación
-            </h2>
-            <span className="shrink-0 text-xs text-muted-foreground">
-              {practicedCount} de {visibleItems.length} realizadas
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent-aprender/10 text-accent-aprender">
+              <CalendarCheck2 className="size-5" />
             </span>
+            <div className="min-w-0">
+              <h2 className="font-display truncate text-base font-semibold text-foreground">
+                Esta es tu Planificación
+              </h2>
+              <span className="block text-xs text-muted-foreground">
+                {practicedCount} de {visibleItems.length} realizadas
+              </span>
+            </div>
           </div>
           <motion.span
             animate={{ rotate: planCollapsed ? 0 : 180 }}
             transition={{ duration: 0.2 }}
-            className="shrink-0 text-muted-foreground"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-muted-foreground"
           >
             <ChevronDown className="size-4" />
           </motion.span>
@@ -231,7 +236,7 @@ export function PlannedCategories({
                 return (
                   <li
                     key={item.id}
-                    className="group relative flex items-center gap-2 rounded-xl border border-border bg-surface-muted p-2.5"
+                    className="group relative flex items-center gap-2 rounded-2xl border border-border bg-surface-muted/70 p-3 transition-all duration-200 hover:border-border-hover hover:bg-surface"
                   >
                     {isEditing ? (
                       <div className="flex flex-1 items-center gap-2">

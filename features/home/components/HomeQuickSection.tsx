@@ -43,7 +43,7 @@ export function HomeQuickSection() {
         {items.map((item) => (
           <div
             key={item.subcategoryId}
-            className="group relative flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-sm transition-all duration-200 hover:border-border-hover hover:shadow-md"
+            className="group relative flex items-center gap-3 rounded-2xl border border-border bg-surface p-3.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-border-hover hover:shadow-md"
           >
             <button
               type="button"

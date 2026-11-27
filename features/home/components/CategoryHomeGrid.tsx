@@ -180,41 +180,58 @@ export function CategoryHomeGrid({
 
   return (
     <div className="mx-auto flex w-full max-w-[700px] flex-col gap-4 pb-24">
-      {/* Title */}
-      <div className="mx-auto flex max-w-[700px] flex-col items-center gap-3 px-1 py-2 text-center">
-        <h1 className="font-display text-xl font-bold leading-tight tracking-tight text-balance text-foreground sm:text-2xl">
-          {greeting}
-        </h1>
-        <p className="max-w-lg text-sm leading-relaxed text-balance text-muted-foreground">
-          Elige el nivel que mejor te represente. ¡Y nos adaptaremos a tu estado!
-        </p>
-      </div>
+      {/* Hero */}
+      <div className="relative overflow-hidden rounded-3xl border border-accent-aprender/15 bg-gradient-to-br from-accent-aprender/10 via-surface to-sky-400/10 p-5 shadow-sm sm:p-6">
+        <div
+          className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-accent-aprender/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto flex max-w-[700px] flex-col items-center gap-3 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-aprender/20 bg-surface/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-accent-aprender">
+            <Sparkles className="size-3" />
+            Tu espacio de enfoque
+          </span>
+          <h1 className="font-display text-xl font-bold leading-tight tracking-tight text-balance text-foreground sm:text-2xl">
+            {greeting}
+          </h1>
+          <p className="max-w-lg text-sm leading-relaxed text-balance text-muted-foreground">
+            Elige cómo te sientes hoy y te mostraremos actividades a tu medida.
+          </p>
+        </div>
 
-      {/* Energy selector */}
-      <div className="flex flex-col gap-2">
-        <div className="flex gap-2">
-          {(["baja", "media", "alta"] as EnergyLevel[]).map((level) => {
-            const active = energy === level;
-            const color = ENERGY_COLORS[level];
-            const Icon = ENERGY_ICONS[level];
-            return (
-              <button
-                key={level}
-                type="button"
-                onClick={() => handleEnergyChange(level)}
-                aria-pressed={active}
-                className="flex flex-1 cursor-pointer flex-col items-center gap-1 rounded-xl border-2 bg-surface px-3 py-2 text-sm font-semibold capitalize transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
-                style={
-                  active
-                    ? { borderColor: `${color}55`, color }
-                    : { borderColor: "var(--color-border)" }
-                }
-              >
-                <Icon className="size-4" style={{ color: active ? color : "var(--color-muted-foreground)" }} />
-                {level === "baja" ? "Baja" : level === "media" ? "Media" : "Alta"}
-              </button>
-            );
-          })}
+        <div className="relative mt-5 rounded-2xl border border-white/60 bg-surface/80 p-3 shadow-sm backdrop-blur dark:border-white/10">
+          <div className="mb-2 flex items-center justify-between gap-2 px-1">
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+              Tu energía ahora
+            </span>
+            <span className="text-[10px] text-muted-foreground">
+              Ajusta tu experiencia
+            </span>
+          </div>
+          <div className="flex gap-2">
+            {(["baja", "media", "alta"] as EnergyLevel[]).map((level) => {
+              const active = energy === level;
+              const color = ENERGY_COLORS[level];
+              const Icon = ENERGY_ICONS[level];
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  onClick={() => handleEnergyChange(level)}
+                  aria-pressed={active}
+                  className="flex flex-1 cursor-pointer flex-col items-center gap-1 rounded-xl border-2 bg-surface px-3 py-2 text-sm font-semibold capitalize shadow-sm transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
+                  style={
+                    active
+                      ? { borderColor: `${color}66`, backgroundColor: `${color}12`, color }
+                      : { borderColor: "var(--color-border)" }
+                  }
+                >
+                  <Icon className="size-4" style={{ color: active ? color : "var(--color-muted-foreground)" }} />
+                  {level === "baja" ? "Baja" : level === "media" ? "Media" : "Alta"}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -231,8 +248,12 @@ export function CategoryHomeGrid({
         title="¡No sé qué hacer hoy. Recomiéndame Algo!"
         whileTap={{ scale: 0.98 }}
         transition={{ duration: 0.08 }}
-        className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl bg-accent-aprender p-4 text-left text-white shadow-md transition-colors duration-200 hover:bg-accent-aprender-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
+        className="relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-3xl bg-gradient-to-r from-accent-aprender via-indigo-500 to-fuchsia-500 p-5 text-left text-white shadow-lg shadow-accent-aprender/20 transition-all duration-200 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
       >
+        <span
+          className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-white/10 blur-xl"
+          aria-hidden="true"
+        />
         <span className="flex items-center gap-2">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
             <Sparkles className="size-5" />

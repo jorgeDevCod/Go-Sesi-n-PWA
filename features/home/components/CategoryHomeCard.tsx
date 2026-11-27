@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
+import { COMPLEXITY_LABELS } from "@/services/recommendation/energy-level";
 import { ROUTES } from "@/lib/routes";
 import type { Complexity } from "@/lib/constants/default-subcategories";
 
@@ -40,12 +41,17 @@ export function CategoryHomeCard({ category }: { category: CategoryHomeData }) {
         onClick={handleNavigate}
         disabled={isPending}
         title={`${category.name}-Ir a esta categoría`}
-        className={`group relative flex h-full w-full cursor-pointer items-center gap-3 rounded-2xl border border-border bg-surface px-3.5 py-3 text-left shadow-sm transition-all duration-200 hover:border-border-hover hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender ${
+        className={`group relative flex h-full w-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border border-border bg-surface p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-border-hover hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender ${
           isPending ? "opacity-60" : "opacity-100"
         }`}
       >
         <span
-          className="flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105"
+          className="pointer-events-none absolute -right-8 -top-9 size-28 rounded-full opacity-[0.08] blur-2xl"
+          style={{ backgroundColor: category.color }}
+          aria-hidden="true"
+        />
+        <span
+          className="flex size-11 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-transform duration-200 group-hover:scale-105"
           style={{ backgroundColor: `${category.color}1f`, color: category.color }}
           aria-hidden="true"
         >
@@ -55,12 +61,16 @@ export function CategoryHomeCard({ category }: { category: CategoryHomeData }) {
           <span className="block truncate text-sm font-semibold leading-tight text-foreground">
             {category.name}
           </span>
-          <span className="mt-0.5 block text-xs text-muted-foreground">
-            {category.subcategoryCount}{" "}
-            {category.subcategoryCount === 1 ? "actividad" : "actividades"}
+          <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+            <span>
+              {category.subcategoryCount}{" "}
+              {category.subcategoryCount === 1 ? "actividad" : "actividades"}
+            </span>
+            <span className="size-1 rounded-full bg-border" aria-hidden="true" />
+            <span>{COMPLEXITY_LABELS[category.complexity]}</span>
           </span>
         </span>
-        <span className="text-muted-foreground/60 transition-colors duration-200 group-hover:text-accent-aprender">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-muted-foreground transition-colors duration-200 group-hover:bg-accent-aprender/10 group-hover:text-accent-aprender">
           <ChevronRight className="size-4" />
         </span>
         {isPending && (

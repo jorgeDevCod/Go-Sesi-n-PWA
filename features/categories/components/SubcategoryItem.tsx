@@ -85,15 +85,22 @@ export function SubcategoryItem({
       style={style}
       onClick={selectMode ? () => onToggleSelect?.(item.id) : undefined}
       className={cn(
-        "flex flex-col gap-2 rounded-2xl border bg-surface p-3 transition-all duration-200",
-        selectMode ? "cursor-pointer" : "border-border shadow-sm",
+        "group relative flex flex-col gap-3 overflow-hidden rounded-2xl border bg-surface p-3.5 shadow-sm transition-all duration-200",
+        selectMode
+          ? "cursor-pointer"
+          : "border-border hover:-translate-y-0.5 hover:border-border-hover hover:shadow-md",
         selectMode && selected && "border-red-400 bg-red-50 ring-2 ring-red-300 dark:bg-red-950/40 dark:ring-red-700",
         selectMode && !selected && "border-dashed border-border",
         highlighted && "ring-2 ring-accent-aprender ring-offset-2 ring-offset-background",
         isDragging && "shadow-lg",
       )}
     >
-      <div className="flex items-center gap-2">
+      <span
+        className="pointer-events-none absolute -right-8 -top-10 size-24 rounded-full opacity-[0.07] blur-2xl"
+        style={{ backgroundColor: item.color }}
+        aria-hidden="true"
+      />
+      <div className="relative flex items-center gap-2">
         <button
           type="button"
           {...attributes}
@@ -106,18 +113,18 @@ export function SubcategoryItem({
         </button>
 
         <span
-          className="flex size-9 shrink-0 items-center justify-center rounded-xl"
-          style={{ backgroundColor: `${item.color}33`, color: item.color }}
+          className="flex size-10 shrink-0 items-center justify-center rounded-2xl shadow-sm"
+          style={{ backgroundColor: `${item.color}26`, color: item.color }}
         >
           <DynamicIcon name={item.icon} className="size-5" />
         </span>
 
-        <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
           {item.name}
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-2 pl-10">
+      <div className="relative flex items-center justify-between gap-2 border-t border-border/60 pl-10 pt-2.5">
         <span
           className={cn(
             "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold",
@@ -146,7 +153,7 @@ export function SubcategoryItem({
             onClick={toggleHome}
             aria-label={`${added ? "Quitar del inicio" : "Agregar al inicio"} ${item.name}`}
             title={added ? "Quitar del inicio" : "Agregar al inicio"}
-            className="flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent-aprender/10 hover:text-accent-aprender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
+            className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-surface-muted text-muted-foreground transition-colors hover:bg-accent-aprender/10 hover:text-accent-aprender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
           >
             <House className={cn("size-4", added && "fill-accent-aprender text-accent-aprender")} />
           </button>
@@ -155,9 +162,9 @@ export function SubcategoryItem({
             onClick={handleStart}
             aria-label={`Iniciar ${item.name}`}
             title={`Iniciar ${item.name}`}
-            className="flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent-aprender transition-colors hover:bg-accent-aprender/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
+            className="flex cursor-pointer items-center gap-1 rounded-full bg-accent-aprender px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-accent-aprender-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <Play className="size-3.5" />
+            <Play className="size-3.5 fill-current" />
             Iniciar
           </button>
           {showEdit && (

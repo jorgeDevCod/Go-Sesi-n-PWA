@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
+import { ChevronDown, ListChecks, Search, X } from "lucide-react";
 import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { SubcategoryList } from "@/features/categories/components/SubcategoryList";
 import { ROUTES } from "@/lib/routes";
@@ -91,10 +91,26 @@ export function ActivitiesTab({
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="max-w-3xl text-sm leading-relaxed text-pretty text-muted-foreground text-start">
-        Selecciona una categoría para ver sus actividades y podrás: Agregar, editar y eliminar
-        según tus preferencias.
-      </p>
+      <div className="relative overflow-hidden rounded-3xl border border-accent-aprender/15 bg-gradient-to-br from-accent-aprender/10 via-surface to-sky-400/10 p-5 shadow-sm">
+        <div
+          className="pointer-events-none absolute -right-12 -top-14 size-40 rounded-full bg-accent-aprender/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="relative flex items-start gap-3">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent-aprender/10 text-accent-aprender">
+            <ListChecks className="size-5" />
+          </span>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent-aprender">
+              Tus actividades
+            </p>
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-pretty text-muted-foreground text-start">
+              Selecciona una categoría para ver sus actividades y podrás: Agregar, editar y
+              eliminar según tus preferencias.
+            </p>
+          </div>
+        </div>
+      </div>
 
       <div className="relative" role="search">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -104,7 +120,7 @@ export function ActivitiesTab({
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Buscar actividad o categoría..."
           aria-label="Buscar actividades o categorías"
-          className="h-11 w-full rounded-2xl border border-border bg-surface pl-9 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
+          className="h-12 w-full rounded-2xl border border-border bg-surface pl-9 pr-11 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-aprender"
         />
         {search.length > 0 && (
           <button

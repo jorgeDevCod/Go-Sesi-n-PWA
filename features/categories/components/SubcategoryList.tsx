@@ -323,6 +323,18 @@ export function SubcategoryList({
         )}
       </div>
 
+      <div className="flex items-end justify-between gap-3 border-t border-border/70 pt-4">
+        <div>
+          <p className="font-display text-base font-semibold text-foreground">Actividades</p>
+          <p className="text-xs text-muted-foreground">
+            {items.length} en {categoryName}
+          </p>
+        </div>
+        <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+          {filteredItems.length} visibles
+        </span>
+      </div>
+
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
